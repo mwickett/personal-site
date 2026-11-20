@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 
-const inter = Inter({ subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Mike Wickett - Curiosity sponge",
-  description: "Mike Wickett - Product, growth and engineering",
+  title: "Mike Wickett, curiosity sponge",
+  description:
+    "Mike Wickett does product at Clerk, builds things for his family, and is one third of a very good grilled cheese.",
 };
 
 export default function RootLayout({
@@ -17,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={bricolage.className}>
         {children}
         <Analytics />
       </body>
