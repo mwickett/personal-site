@@ -94,6 +94,8 @@ button:focus-visible {
   margin: 0 auto;
   cursor: pointer;
   text-align: left;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .fig svg {
   width: 100%;
@@ -111,17 +113,27 @@ button:focus-visible {
 .fig .guides {
   transition: opacity 0.2s;
 }
-.fig:hover .top,
 .fig[aria-pressed="true"] .top {
   transform: translateY(111px);
 }
-.fig:hover .bottom,
 .fig[aria-pressed="true"] .bottom {
   transform: translateY(-122px);
 }
-.fig:hover .guides,
 .fig[aria-pressed="true"] .guides {
   opacity: 0;
+}
+/* Hover only where there is a real pointer. On touch screens a tap leaves
+   :hover stuck on, which made the second tap appear to do nothing. */
+@media (hover: hover) {
+  .fig:hover .top {
+    transform: translateY(111px);
+  }
+  .fig:hover .bottom {
+    transform: translateY(-122px);
+  }
+  .fig:hover .guides {
+    opacity: 0;
+  }
 }
 .caption {
   font-size: 0.95rem;
