@@ -1,5 +1,6 @@
 import Image from "next/image";
 import SandwichFigure from "@/components/SandwichFigure";
+import SmallBites from "@/components/SmallBites";
 
 export default function Home() {
   return (
@@ -12,7 +13,7 @@ export default function Home() {
               alt="Mike Wickett"
               width={240}
               height={240}
-              priority
+              preload
             />
           </div>
           <h1>
@@ -21,100 +22,95 @@ export default function Home() {
             Wickett
           </h1>
           <p className="lede">
-            Curiosity sponge. I build things for developers by day and for my
-            family the rest of the time.
+            I&apos;m a hands on, technical product person at{" "}
+            <a href="https://clerk.com">Clerk</a>. I also build software for the
+            other two people in this sandwich.
           </p>
         </div>
 
         <div>
           <SandwichFigure />
           <p className="why">
-            Why all the triangles? We&rsquo;re a family of three. Our hugs have
-            M and me on the outside and G squeezed in the middle as the
-            cheese. And a grilled cheese should always be cut into
-            triangles.
+            M and I are the bread. G is the cheese. And a grilled cheese should
+            always be cut into triangles.
           </p>
         </div>
       </header>
 
-      <main className="sides">
-        <section className="side">
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <polygon
-              points="4,48 4,6 48,48"
-              fill="var(--ink)"
-              stroke="var(--ink)"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <h2>Side one: work</h2>
-          <p>
-            I do product at <a href="https://clerk.com">Clerk</a>. I&rsquo;m
-            part of a very small team building Clerk Protect, which keeps fake
-            sign-ups and bots out of other people&rsquo;s apps. Before that I
-            worked on growth and developer onboarding.
-          </p>
-          <p>
-            Lately a lot of my curiosity goes into agentic engineering: working
-            with coding agents every day, and making products that work for
-            them too.
-          </p>
-          <p>
-            Before Clerk I spent six years at HashiCorp, starting as a web
-            engineer and leaving as Director of Web Engineering.
-          </p>
-        </section>
+      <main>
+        <div className="sides">
+          <section className="side">
+            <h2>
+              <svg viewBox="0 0 52 52" aria-hidden="true">
+                <polygon points="26,5 49,47 3,47" fill="var(--cheese)" />
+              </svg>
+              At home
+            </h2>
+            <div>
+              <p>
+                Most of my side projects are for small audiences. I made a
+                mixtape app for G&apos;s Yoto Player, some tools for{" "}
+                <a href="https://www.withmimi.ca">M&rsquo;s art</a> and a
+                Jeopardy game for my father-in-law&apos;s 70th birthday.
+              </p>
+              <p>
+                I built <a href="https://blitzer.fun">Blitzer</a> to keep score
+                when we play Dutch Blitz, a card game we take far too seriously.
+              </p>
+            </div>
+          </section>
 
-        <section className="side">
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <polygon
-              points="26,5 49,47 3,47"
-              fill="var(--cheese)"
-              stroke="var(--ink)"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <h2>Side two: tinkering</h2>
-          <p>
-            <a href="https://blitzer.fun">Blitzer</a> is my score tracker for
-            Dutch Blitz, a card game we take far too seriously.
-          </p>
-          <p>
-            Most of what else I build has an audience of two or three: a
-            mixtape app for G, a Jeopardy game for a 70th birthday, and
-            tools for <a href="https://www.withmimi.ca">M&rsquo;s art</a>.
-          </p>
-          <p>Writing: I keep meaning to. Watch this space.</p>
-        </section>
+          <section className="side">
+            <h2>
+              <svg viewBox="0 0 52 52" aria-hidden="true">
+                <polygon points="4,48 4,6 48,48" fill="currentColor" />
+              </svg>
+              At work
+            </h2>
+            <div>
+              <p>
+                I&rsquo;m on the small team building{" "}
+                <a href="https://clerk.com/protect">Clerk Protect</a>. Abuse and
+                fraud are a massive challenge and we&apos;re creating tools and
+                systems to help our customers stop it, <em>and</em> fight back.
+              </p>
+              <p>
+                I use coding agents every day. I&rsquo;m also trying to make the
+                things I build easier for them to use.
+              </p>
+              <p>
+                Previously I was a Director of Engineering at HashiCorp and before
+                that I worked in higher education.
+              </p>
+            </div>
+          </section>
 
-        <section className="side">
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <polygon
-              points="3,46 49,46 14,22"
-              fill="var(--bread)"
-              stroke="var(--ink)"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <h2>Side three: everything else</h2>
-          <p>
-            Climbing rocks, camping, reading and cooking. I play bass and
-            trumpet, with more enthusiasm than practice.
-          </p>
-          <p>
-            I&rsquo;m happiest outdoors, ideally helping someone else enjoy it
-            too.
-          </p>
-        </section>
+          <section className="side">
+            <h2>
+              <svg viewBox="0 0 52 52" aria-hidden="true">
+                <polygon points="3,46 49,46 14,22" fill="var(--bread)" />
+              </svg>
+              Offline
+            </h2>
+            <div>
+              <p>
+                I&rsquo;m happiest outdoors, ideally helping someone else enjoy
+                it too. I climb rocks, camp, read and cook.
+              </p>
+              <p>
+                I play bass and trumpet, with more enthusiasm than practice.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <SmallBites />
       </main>
 
       <footer className="foot">
         <ul>
           <li>
-            <a href="mailto:mike@wickett.ca">Email</a>
+            <a href="mailto:mike@wickett.ca">mike@wickett.ca</a>
           </li>
           <li>
             <a href="https://www.linkedin.com/in/michael-wickett/">LinkedIn</a>
@@ -126,7 +122,7 @@ export default function Home() {
             <a href="https://x.com/mwickett">X</a>
           </li>
         </ul>
-        <p>London, Ontario</p>
+        <p>Curiosity sponge in London, Ontario</p>
         <p className="disclaimer">
           Not affiliated with{" "}
           <a href="https://vercel.com">the other triangle company</a>. They do

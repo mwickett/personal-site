@@ -15,18 +15,29 @@ html {
 
 body {
   color: var(--ink);
+  /* Fade the drafting grid out before the reading sections. */
   background-color: var(--cheddar);
-  /* Isometric grid paper: the technical kind of triangle. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M0 0L56 97M56 0L0 97M0 .5H56M0 48.5H56' fill='none' stroke='%23221b4f' stroke-opacity='.07'/%3E%3C/svg%3E");
+  background-image:
+    linear-gradient(transparent 21rem, var(--cheddar) 42rem),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M0 0L56 97M56 0L0 97M0 .5H56M0 48.5H56' fill='none' stroke='%23221b4f' stroke-opacity='.07'/%3E%3C/svg%3E");
   font-size: 1.125rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 .wrap {
-  max-width: 68rem;
+  --section-gap: 2.5rem;
+  max-width: 35rem;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 2.5rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[id] {
+  scroll-margin-block-start: 1.5rem;
 }
 
 a {
@@ -34,13 +45,16 @@ a {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
-a:hover {
+a:hover,
+.fig:hover .hug-action,
+summary:hover {
   background: var(--ink);
   color: var(--cheddar);
   text-decoration-color: transparent;
 }
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--tomato);
   outline-offset: 3px;
 }
@@ -48,26 +62,26 @@ button:focus-visible {
 /* Hero */
 .hero {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.25rem;
   align-items: center;
 }
 .hero h1 {
-  font-size: clamp(3.75rem, 15vw, 8.5rem);
+  font-size: clamp(4rem, 17.8vw, 7rem);
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.04em;
-  margin: 1.5rem 0 1.75rem;
+  margin: 1.15rem 0;
 }
 .hero .lede {
-  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-size: clamp(1.28rem, 2.3vw, 1.6rem);
   line-height: 1.3;
   font-weight: 500;
-  max-width: 24ch;
+  max-width: 27ch;
 }
 .portrait {
   position: relative;
-  width: 7.5rem;
-  height: 7.5rem;
+  width: 5.25rem;
+  aspect-ratio: 1;
 }
 .portrait img {
   width: 100%;
@@ -89,9 +103,9 @@ button:focus-visible {
 /* The figure */
 .fig {
   display: block;
+  container-type: inline-size;
   width: 100%;
-  max-width: 30rem;
-  margin: 0 auto;
+  max-width: 24rem;
   cursor: pointer;
   text-align: left;
   touch-action: manipulation;
@@ -103,7 +117,7 @@ button:focus-visible {
   overflow: visible;
 }
 .fig text {
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
   fill: var(--ink);
 }
@@ -122,56 +136,141 @@ button:focus-visible {
 .fig[aria-pressed="true"] .guides {
   opacity: 0;
 }
-/* Hover only where there is a real pointer. On touch screens a tap leaves
-   :hover stuck on, which made the second tap appear to do nothing. */
-@media (hover: hover) {
-  .fig:hover .top {
-    transform: translateY(111px);
-  }
-  .fig:hover .bottom {
-    transform: translateY(-122px);
-  }
-  .fig:hover .guides {
-    opacity: 0;
+.caption {
+  display: block;
+  font-size: 0.91rem;
+  text-wrap: balance;
+}
+.hug-action {
+  white-space: nowrap;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+/* Keep the caption the same height when the action changes to “Let go.” */
+@container (width < 22.5rem) {
+  .hug-action {
+    display: block;
+    width: fit-content;
   }
 }
-.caption {
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
+@container (width < 19.5rem) {
+  .fig text {
+    font-size: 21px;
+  }
 }
 .why {
-  max-width: 34rem;
-  margin-top: 1rem;
+  max-width: 46ch;
+  margin-top: 0.8rem;
 }
 
 /* Three sides */
+.sides,
+.small-bites,
+.foot {
+  margin-top: var(--section-gap);
+  border-top: 3px solid var(--ink);
+  padding-top: 2rem;
+}
 .sides {
   display: grid;
-  gap: 2.75rem;
-  margin-top: 4.5rem;
-  padding-top: 2.5rem;
-  border-top: 3px solid var(--ink);
+  gap: 2.15rem;
 }
-.side svg {
-  width: 3.25rem;
-  height: 3.25rem;
-  overflow: visible;
-}
-.side h2 {
-  font-size: 1.75rem;
+h2 {
+  font-size: 1.85rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  margin: 0.75rem 0 0.75rem;
+}
+.side h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+.side svg {
+  width: 1.85rem;
+  height: 1.85rem;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 .side p + p {
   margin-top: 0.85rem;
 }
 
-.foot {
-  margin-top: 4.5rem;
+/* Small bites */
+.small-bites {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.small-bites h2 {
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.small-bites summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+.bite {
+  display: flow-root;
+}
+.bite + .bite,
+summary + .bite {
+  border-top: 1px dashed var(--ink);
   padding-top: 1.5rem;
-  border-top: 3px solid var(--ink);
+  margin-top: 1.5rem;
+}
+.bite-date {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  margin-bottom: 0.4rem;
+}
+.bite:target .bite-date {
+  color: var(--cheddar);
+  background-color: var(--ink);
+}
+.bite-text {
+  overflow-wrap: anywhere;
+}
+.bite-text > * + * {
+  margin-top: 0.75rem;
+}
+.bite-text h3 {
+  font-size: 1.45rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.bite-text h4 {
+  font-weight: 700;
+}
+.bite-text ul,
+.bite-text ol {
+  padding-left: 1.5rem;
+  list-style: revert;
+}
+.bite-text blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--ink);
+}
+.bite-text pre {
+  overflow-x: auto;
+}
+.bite-text code {
+  font-size: 0.88em;
+}
+
+/* Footer */
+.foot {
+  padding-top: 1.5rem;
+  font-size: 1.05rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 2rem;
@@ -180,25 +279,76 @@ button:focus-visible {
 .foot ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.625rem 1.15rem;
   font-weight: 600;
 }
-
 .disclaimer {
   flex-basis: 100%;
   font-size: 0.95rem;
 }
 
-@media (min-width: 54rem) {
+@media (min-width: 48rem) {
   .wrap {
-    padding: 4rem 2.5rem 4rem;
+    --section-gap: 3.25rem;
+    max-width: 68rem;
+    padding-inline: clamp(1.5rem, 3.4vw, 2.5rem);
   }
   .hero {
-    grid-template-columns: 1.05fr 1fr;
-    gap: 3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: min(4vw, 3rem);
+  }
+  .hero h1 {
+    font-size: min(11.25vw, 8.25rem);
+    margin: 1.2rem 0 1.4rem;
+  }
+  .portrait {
+    width: 6rem;
+  }
+  .fig {
+    max-width: 27rem;
+  }
+  .fig text {
+    font-size: 18px;
+  }
+  .caption {
+    font-size: 0.95rem;
+  }
+  .side,
+  .small-bites {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 2.2fr);
+    gap: 2rem;
+  }
+  .side h2 {
+    font-size: 2rem;
+    margin-bottom: 0;
+  }
+  .bite-date {
+    float: right;
+    margin: 0.25rem 0 0.5rem 1rem;
+  }
+}
+
+@media (min-width: 63rem) {
+  .portrait {
+    width: 7.5rem;
   }
   .sides {
     grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+  .side {
+    display: block;
+  }
+  .side h2 {
+    margin-bottom: 1rem;
+  }
+  .small-bites {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .small-bites > div {
+    grid-column: span 2;
   }
 }
 

@@ -82,12 +82,12 @@ export default function SandwichFigure() {
   const [hugging, setHugging] = useState(false);
 
   return (
-    <figure>
+    <figure id="family-hug">
       <button
         type="button"
         className="fig"
         aria-pressed={hugging}
-        aria-label="Grilled cheese diagram of the family hug. Press to squeeze it together."
+        aria-label="Our family hug, illustrated as a grilled cheese sandwich"
         onClick={() => setHugging((h) => !h)}
       >
         <svg viewBox="0 0 480 470" aria-hidden="true">
@@ -132,14 +132,18 @@ export default function SandwichFigure() {
             <Slab thickness={24} face="var(--bread)" side="var(--crust)" />
             <GrillMarks />
             <Label y={R[1]} bend={-26}>
-              M
+              Me
             </Label>
           </g>
         </svg>
+        <span className="caption">
+          <strong>Fig. 1</strong> Our family hug,{" "}
+          {hugging ? "assembled" : "exploded view"}.{" "}
+          <span className="hug-action">
+            {hugging ? "Let go." : "Press to hug."}
+          </span>
+        </span>
       </button>
-      <figcaption className="caption">
-        Fig. 1: the family hug, exploded view. Hover or tap to hug.
-      </figcaption>
     </figure>
   );
 }
