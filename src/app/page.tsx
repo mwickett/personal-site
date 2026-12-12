@@ -22,7 +22,7 @@ export default function Home() {
             Wickett
           </h1>
           <p className="lede">
-            I&apos;m a hands on, technical product person at{" "}
+            I&rsquo;m a hands-on, technical product person at{" "}
             <a href="https://clerk.com">Clerk</a>. I also build software for the
             other two people in this sandwich.
           </p>
@@ -49,9 +49,9 @@ export default function Home() {
             <div>
               <p>
                 Most of my side projects are for small audiences. I made a
-                mixtape app for G&apos;s Yoto Player, some tools for{" "}
+                mixtape app for G&rsquo;s Yoto Player, some tools for{" "}
                 <a href="https://www.withmimi.ca">M&rsquo;s art</a> and a
-                Jeopardy game for my father-in-law&apos;s 70th birthday.
+                Jeopardy game for my father-in-law&rsquo;s 70th birthday.
               </p>
               <p>
                 I built <a href="https://blitzer.fun">Blitzer</a> to keep score
@@ -71,16 +71,16 @@ export default function Home() {
               <p>
                 I&rsquo;m on the small team building{" "}
                 <a href="https://clerk.com/protect">Clerk Protect</a>. Abuse and
-                fraud are a massive challenge and we&apos;re creating tools and
-                systems to help our customers stop it, <em>and</em> fight back.
+                fraud are a massive challenge and we&rsquo;re creating tools and
+                systems to help our customers stop them <em>and</em> fight back.
               </p>
               <p>
                 I use coding agents every day. I&rsquo;m also trying to make the
                 things I build easier for them to use.
               </p>
               <p>
-                Previously I was a Director of Engineering at HashiCorp and before
-                that I worked in higher education.
+                Previously I was a Director of Engineering at HashiCorp, and before
+                that I worked in agency land.
               </p>
             </div>
           </section>
